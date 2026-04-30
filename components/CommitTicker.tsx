@@ -2,6 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+function relativeTime(iso: string): string {
+  const diff = (Date.now() - new Date(iso).getTime()) / 1000
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+  if (diff < 60)    return rtf.format(-Math.round(diff), 'second')
+  if (diff < 3600)  return rtf.format(-Math.round(diff / 60), 'minute')
+  if (diff < 86400) return rtf.format(-Math.round(diff / 3600), 'hour')
+  return rtf.format(-Math.round(diff / 86400), 'day')
+}
+
 interface Commit {
   sha: string
   repo: string
@@ -90,6 +99,9 @@ export default function CommitTicker() {
             </span>
             <span className="font-body text-[10px] text-svs-white/30">
               — {commit.author}
+            </span>
+            <span className="font-body text-[10px] text-svs-white/20">
+              {relativeTime(commit.date)}
             </span>
           </a>
         ))}

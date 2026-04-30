@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 interface Commit {
   sha: string
@@ -16,7 +16,6 @@ async function fetchRepoCommits(repo: string, token: string): Promise<Commit[]> 
       'X-GitHub-Api-Version': '2022-11-28',
       Accept: 'application/vnd.github+json',
     },
-    next: { revalidate: 60 },
   })
 
   if (!res.ok) return []
